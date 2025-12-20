@@ -24,6 +24,10 @@ public class CategoryImpl implements CategoryDao {
 
     Connection con = MySQLDriver.getConnection();
 
+    /**
+     *
+     * @return
+     */
     @Override
     public List<Category> findAll() {
         List<Category> listCategory = new ArrayList<>();
@@ -57,6 +61,7 @@ public class CategoryImpl implements CategoryDao {
         return true;
     }
 
+    @Override
     public Category find(int id) {
         return null;
     }

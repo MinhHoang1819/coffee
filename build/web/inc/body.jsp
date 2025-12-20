@@ -1,81 +1,123 @@
-<%-- 
-    Document   : body
-    Created on : Nov 24, 2025, 11:43:31 PM
-    Author     : USER
---%>
-
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
+<style>
+    /* ===== COFFEE PRODUCT STYLE ===== */
+    .product-card {
+        border-radius: 16px;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 25px rgba(0,0,0,.15);
+    }
+
+    .product-img {
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+    }
+
+    .price {
+        font-weight: 600;
+        color: #c07a3d;
+        font-size: 18px;
+    }
+
+    .category-title {
+        border-left: 5px solid #c07a3d;
+        padding-left: 12px;
+    }
+    
+    .category-title {
+        color: white;
+    }
+</style>
+
+<!-- ================= HIỂN THỊ TẤT CẢ DANH MỤC ================= -->
 <c:if test="${id_category == null}">
     <c:forEach var="category" items="${listCategory}">
-        <section>
-            <div class="container my-5">
+        <section class="container my-5">
+            <header class="mb-4">
+                <h3 class="category-title">${category.name}</h3>
+            </header>
+
+            <div class="row g-4">
+                <c:forEach var="product" items="${listProduct}">
+                    <c:if test="${category.id == product.id_category && product.status == true}">
+                        <div class="col-xl-3 col-lg-4 col-md-6">
+                            <div class="card product-card h-100">
+                                <img src="assets/images/${product.image}"
+                                     class="card-img-top product-img">
+
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title">${product.name}</h5>
+                                    <p class="price mb-3">
+                                        ${product.price} $
+                                    </p>
+                                    <div class="mt-auto">
+                                        <a href="
+                                           <c:choose>
+                                               <c:when test='${user == null}'>login</c:when>
+                                               <c:otherwise>home?id_product=${product.id}</c:otherwise>
+                                           </c:choose>"
+                                           class="btn btn-warning w-100">
+                                            ☕ Thêm vào giỏ
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </c:if>
+                </c:forEach>
+            </div>
+        </section>
+    </c:forEach>
+</c:if>
+
+<!-- ================= HIỂN THỊ THEO 1 DANH MỤC ================= -->
+<c:if test="${id_category != null}">
+    <c:forEach var="category" items="${listCategory}">
+        <c:if test="${category.id == id_category}">
+            <section class="container my-5">
                 <header class="mb-4">
-                    <h3>${category.getName()}</h3>
+                    <h3 class="category-title">${category.name}</h3>
                 </header>
-                <div class="row">
+
+                <div class="row g-4">
                     <c:forEach var="product" items="${listProduct}">
-                        <c:if test="${category.getId() == product.getId_category() && product.isStatus() == true}">
-                            <div class="col-lg-3 col-md-6 d-flex">
-                                <div class="card w-100 my-2 shadow-2-strong">
-                                    <img src="assets/images/${product.getImage()}" class="card-img-top" style="aspect-ratio: 1/1"/>
+                        <c:if test="${category.id == product.id_category}">
+                            <div class="col-xl-3 col-lg-4 col-md-6">
+                                <div class="card product-card h-100">
+                                    <img src="assets/images/${product.image}"
+                                         class="card-img-top product-img">
+
                                     <div class="card-body d-flex flex-column">
-                                        <h5 class="card-type">${product.getName()}</h5>
-                                        <p class="card-text">${product.getPrice()}</p>
-                                        <div class="card-footer d-flex align-items-end pt-3 px-0 pb-0 mt-auto">
+                                        <h5 class="card-title">${product.name}</h5>
+
+                                        <p class="price mb-3">
+                                            ${product.price} $
+                                        </p>
+
+                                        <div class="mt-auto">
                                             <a href="
-                                               <c:if test="${user == null}">
-                                                   login
-                                               </c:if>
-                                               <c:if test="${user != null}">
-                                                   home?id_product=${product.id}
-                                               </c:if>
-                                               " class="btn btn-primary shadow-0 me-1">Add to cart</a>
+                                               <c:choose>
+                                                   <c:when test='${user == null}'>login</c:when>
+                                                   <c:otherwise>
+                                                       home?id_product=${product.id}&id_category=${category.id}
+                                                   </c:otherwise>
+                                               </c:choose>"
+                                               class="btn btn-warning w-100">
+                                                🛒 Thêm vào giỏ
+                                            </a>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </c:if>
                     </c:forEach>
-                </div>
-            </div>
-        </section>
-    </c:forEach>
-</c:if>
-
-<c:if test="${id_category != null}">
-    <c:forEach var="category" items="${listCategory}">
-        <c:if test="${category.id == id_category}">
-            <section>
-                <div class="container my-5">
-                    <header class="mb-4">
-                        <h3>${category.getName()}</h3>
-                    </header>
-                    <div class="row">
-                        <c:forEach var="product" items="${listProduct}">
-                            <c:if test="${category.getId() == product.getId_category()}">
-                                <div class="col-lg-3 col-md-6 d-flex">
-                                    <div class="card w-100 my-2 shadow-2-strong">
-                                        <img src="assets/images/${product.getImage()}" class="card-img-top" style="aspect-ratio: 1/1"/>
-                                        <div class="card-body d-flex flex-column">
-                                            <h5 class="card-type">${product.getName()}</h5>
-                                            <p class="card-text">${product.price}</p>
-                                            <div class="card-footer d-flex align-items-end pt-3 px-0 pb-0 mt-auto">
-                                                <a href="
-                                                   <c:if test="${user == null}">
-                                                       login
-                                                   </c:if>
-                                                   <c:if test="${user != null}">
-                                                       home?id_product=${product.id} & id_category=${category.id}
-                                                   </c:if>
-                                                   " class="btn btn-primary shadow-0 me-1">Add to cart</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </c:if>
-                        </c:forEach>
-                    </div>
                 </div>
             </section>
         </c:if>

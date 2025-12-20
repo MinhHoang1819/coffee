@@ -9,14 +9,17 @@ import data.utils.API;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import model.User;
 
 /**
  *
- * @author USER
+ * @author Acer
  */
+@WebServlet(name = "RegisterServlet", urlPatterns = {"/register"})
 public class RegisterServlet extends HttpServlet {
 
     /**
@@ -72,52 +75,64 @@ public class RegisterServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
-        String err_email = "", err_phone = "", err_pass = "";
+        String err_email = "", err_phone = "", err_repassword = "";
         String name = request.getParameter("name");
         String email = request.getParameter("email");
         String phone = request.getParameter("phone");
         String password = request.getParameter("password");
         String repassword = request.getParameter("repassword");
-
         String Email_Regex = "^[\\w-\\+]+(\\.[\\w]+)*@[\\w-]+(\\.[\\w]+)*(\\.[a-z]{2,})$";
         String Phone_Regex = "^\\d{10}$";
-
         boolean err = false;
         if (!email.matches(Email_Regex)) {
-            err_email = "Email is invalid!";
+            err_email = "Email is incorrect";
             request.getSession().setAttribute("err_email", err_email);
             err = true;
+
         } else {
-            err_email = "";
             request.getSession().removeAttribute("err_email");
         }
-
         if (!phone.matches(Phone_Regex)) {
-            err_phone = "Phone has 10 digits!";
+            err_phone = "Phone has is digit";
             request.getSession().setAttribute("err_phone", err_phone);
             err = true;
+
         } else {
-            err_phone = "";
             request.getSession().removeAttribute("err_phone");
         }
-
         if (!repassword.matches(password)) {
-            err_pass = "Not macth password!";
-            request.getSession().setAttribute("err_pass", err_pass);
+            err_repassword = "Password not ...";
+            request.getSession().setAttribute("err_repassword", err_repassword);
             err = true;
-        } else {
-            err_pass = "";
-            request.getSession().removeAttribute("err_pass");
-        }
 
+        } else {
+            request.getSession().removeAttribute("err_repassword");
+        }
         if (err) {
             response.sendRedirect("register");
         } else {
             if (Database.getUserDao().findUser(email) != null || Database.getUserDao().findUser(phone) != null) {
-                request.getSession().setAttribute("exist_user", "User has existed in Database!");
+                request.getSession().setAttribute("user_exist", "User has existed in Database!");
+                response.sendRedirect("register");
+            } else {
+                Database.getUserDao().insertUser(name, email, phone, API.getMd5(password));
+                User user = Database.getUserDao().findUser(email);
+                request.getSession().setAttribute("user", user);
+                request.getSession().removeAttribute("user_err");
                 response.sendRedirect("home");
             }
         }
+
     }
+
+    /**
+     * Returns a short description of the servlet.
+     *
+     * @return a String containing servlet description
+     */
+    @Override
+    public String getServletInfo() {
+        return "Short description";
+    }// </editor-fold>
+
 }

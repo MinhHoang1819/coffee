@@ -63,7 +63,7 @@ public class CartServlet extends HttpServlet {
         if (request.getParameter("clear") != null) {
             request.setAttribute("cart", new ArrayList<>());
         }
-        
+
         request.setAttribute("title", "Cart Detail");
         request.getRequestDispatcher("./views/cart.jsp").include(request, response);
     }
@@ -81,22 +81,20 @@ public class CartServlet extends HttpServlet {
             throws ServletException, IOException {
         updateDelete(request, response);
     }
-    
+
     void updateDelete(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String action = request.getParameter("action");
         int id_product = Integer.parseInt(request.getParameter("id_product"));
         switch (action) {
-            case "update":
+            case "update" ->
                 doUpdate(request, id_product);
-                break;
-            case "delete":
+            case "delete" ->
                 doDelete(request, id_product);
-                break;
         }
-        
+
         request.getRequestDispatcher("./views/cart.jsp").include(request, response);
     }
-    
+
     void doUpdate(HttpServletRequest request, int id_product) {
         List<Product> cart = (List<Product>) request.getSession().getAttribute("cart");
         int quantity = Integer.parseInt(request.getParameter("quantity"));
@@ -106,10 +104,10 @@ public class CartServlet extends HttpServlet {
                 break;
             }
         }
-        
+
         request.getSession().setAttribute("cart", cart);
     }
-    
+
     void doDelete(HttpServletRequest request, int id_product) {
         List<Product> cart = (List<Product>) request.getSession().getAttribute("cart");
         for (Product pro : cart) {
@@ -118,7 +116,7 @@ public class CartServlet extends HttpServlet {
                 break;
             }
         }
-        
+
         request.getSession().setAttribute("cart", cart);
     }
 

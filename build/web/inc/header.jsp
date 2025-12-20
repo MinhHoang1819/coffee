@@ -14,5 +14,10 @@
         <script src="assets/js/bootstrap.bundle.min.js"></script>
     </head>
     <body>
+        <style>
+            body {
+                background-color: #3b141c;
+            }
+        </style>
     </body>
 </html>

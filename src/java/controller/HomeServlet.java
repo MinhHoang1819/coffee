@@ -104,12 +104,12 @@ public class HomeServlet extends HttpServlet {
             boolean isProductInCart = false;
             for (Product pro : cart) {
                 if (pro.getId() == id_product) {
-                    pro.setQuanlity(pro.getQuantity());
+                    pro.setQuanlity(pro.getQuantity() + 1);
                     isProductInCart = true;
                 }
             }
 
-            if (isProductInCart) {
+            if (!isProductInCart) {
                 cart.add(product);
             }
         }

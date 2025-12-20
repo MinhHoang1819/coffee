@@ -7,10 +7,10 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="data.utils.API" %>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
+<nav class="navbar navbar-expand-lg bg-body-tertiary section-content" style="padding: 0;">
     <div class="container-fluid">
         <a class="navbar-brand" href="#">
-            <img src="assets/icon/logo.png" width="50" height="50"/>
+            <h2>☕ Coffee</h2>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
@@ -67,3 +67,32 @@
         </div>
     </div>
 </nav>
+
+<style>
+    .container-fluid {
+        background: #3b141c;
+    }
+
+    .navbar .navbar-brand {
+        color: white;
+    }
+
+    .navbar .nav-item .nav-link {
+        padding: 10px 18px;
+        color: white;
+        font-size: 1.12rem;
+        border-radius: 30px;
+        transition: 0.3s ease;
+    }
+
+    .navbar .nav-item .nav-link:hover {
+        color: #3b141c;
+        background: #f3961c;
+    }
+
+    .section-content {
+        margin: 0 auto;
+        padding: 0 20px;
+        max-width: 1300px;
+    }
+</style>

@@ -59,7 +59,7 @@ public class ProductImpl implements ProductDao {
         } catch (SQLException ex) {
             Logger.getLogger(ProductImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
+
         return null;
     }
-
 }

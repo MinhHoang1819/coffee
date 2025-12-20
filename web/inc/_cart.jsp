@@ -1,5 +1,5 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<section class="h-100 h-custom" style="background-color: #eee;">
+<section class="h-100 h-custom" style="background-color: #3b141c;">
     <div class="container py-5 h-100">
         <div class="row d-flex justify-content-center align-items-center h-100">
             <div class="col">
@@ -20,7 +20,7 @@
                                 <div class="d-flex justify-content-between align-items-center mb-4">
                                     <div>
                                         <p class="mb-1">Shopping cart</p>
-                                        <p class="mb-0">You have 4 items in your cart</p>
+                                        <p class="mb-0">You have ${cart.size()} items in your cart</p>
                                     </div>
                                     <div>
                                         <p class="mb-0"><span class="text-muted">Sort by:</span> <a href="#!"
@@ -47,19 +47,19 @@
                                                         <div style="float: left; width: 25%;">
                                                             <h5 class="fw-normal mb-0">
                                                                 <input type="hidden" name="id_product" value="${product.id}">
-                                                                <input type="text" name="quantity" value="${product.quantity}" style="width: 30; text-align: right;">
-                                                                ${product.quantity}</h5>
+                                                                <input type="text" name="quantity" value="${product.quantity}" style="width: 30px; text-align: right;">
+                                                            </h5>
                                                         </div>
                                                         <div style="float: left; width: 40%;">
-                                                            <h5 class="mb-0">${product.price}</h5>
+                                                            <h5 class="mb-0">${product.price} $</h5>
                                                         </div>
                                                         <div style="float: left; width: 35%;">
                                                             <h5 class="mb-0">
                                                                 <button type="submit" name="action" value="update">
-                                                                   <img src="./assets/icon/update.png" width="16" height="16"/>
+                                                                    <img src="./assets/icon/update.png" width="16" height="16"/>
                                                                 </button> 
                                                                 <button type="submit" name="action" value="delete">
-                                                                   <img src="./assets/icon/delete.png" width="16" height="16"/>
+                                                                    <img src="./assets/icon/delete.png" width="16" height="16"/>
                                                                 </button> 
                                                             </h5>
                                                         </div>
@@ -74,7 +74,7 @@
                             <div class="col-lg-5">
 
                                 <div class="card bg-primary text-white rounded-3">
-                                    <div class="card-body">
+                                    <div class="card-body" style="background-color: #252525">
                                         <div class="d-flex justify-content-between align-items-center mb-4">
                                             <h5 class="mb-0">Card details</h5>
                                             <img src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/avatar-6.webp"
@@ -145,7 +145,7 @@
 
                                         <div class="d-flex justify-content-between mb-4">
                                             <p class="mb-2">Total(Incl. taxes)</p>
-                                            <p class="mb-2">$${total*0.11}</p>
+                                            <p class="mb-2">$${total*1.1}</p>
                                         </div>
 
                                         <button  type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-info btn-block btn-lg">
@@ -164,3 +164,13 @@
         </div>
     </div>
 </section>
+<style>
+    .btn {
+        background: #f3961c;
+        cursor: pointer;
+    }
+    
+    .btn:hover {
+        background: #f3962c;
+    }
+</style>
