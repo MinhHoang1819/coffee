@@ -17,4 +17,6 @@ public interface UserDao {
     public User findUser(String emailphone);
 
     public void insertUser(String name, String email, String phone, String password);
+    
+    public void updatePassword(String email, String password);
 }
